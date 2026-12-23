@@ -734,6 +734,10 @@
       "description": "A pool's identity reaches its Kubernetes pods in place of K8S_SERVICE_ACCOUNT, is refused without the workloadIdentity trait or with a name Kubernetes would reject, and is set and cleared over HTTP",
       "scenarios": ["runtime-pool-identity"]
     },
+    "runtime-pool-image-rotation": {
+      "description": "An always-on pool's idle runtime is stopped and started again from the new image once the pool's image changes; an unchanged pool keeps its runtime",
+      "scenarios": ["runtime-pool-image-rotation"]
+    },
     "script-apis": {
       "description": "A saved script is published as a public endpoint, called with its bearer secret, rotated, disabled and deleted.",
       "scenarios": ["script-apis"]

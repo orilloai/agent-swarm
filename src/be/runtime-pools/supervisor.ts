@@ -221,6 +221,7 @@ export async function provisionRuntime(
         controllerId: pool.placements[0]!,
         reportedSlots: pool.slotsPerRuntime,
         workspaceSlot,
+        image: pool.image ?? null,
       });
       await repo().recordProvisionRequest(runtimeId, agent.id, now.toISOString());
       signal?.throwIfAborted();
@@ -540,7 +541,10 @@ export async function reapPoolRuntimes(
         );
         const task = runtime.taskId ? await getTaskById(runtime.taskId) : null;
         const taskRunning = task?.status === "in_progress" || task?.status === "reviewing";
-        const rotating = rotations.has(runtime.id);
+        // A runtime started from an image its pool has since left is replaced like a rotation:
+        // drained, then stopped once idle, and the pool starts one from the new image.
+        const rotating =
+          rotations.has(runtime.id) || (!!runtime.image && runtime.image !== pool.image);
         if (status === "paused" && isE2b) {
           await recoverPausedRuntime(
             runtime,
